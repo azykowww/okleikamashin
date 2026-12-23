@@ -1,0 +1,89 @@
+/* Coverage diagrams · IDEAS 152:2672 */
+.calc .blueprint{background:radial-gradient(ellipse at 50% 50%,#34363c,#191a1e 74%);min-width:0}
+.blueprint .legend{font:600 14px/1.35 var(--contact-font);letter-spacing:-.02em}
+.blueprint .legend:before{flex:none;background:#ff3c56}
+.renders{display:grid;position:relative;width:100%;margin:16px auto;max-width:620px;filter:drop-shadow(0 14px 12px #0009)}
+.renders img{grid-area:1/1;width:100%;height:auto;opacity:0;transition:opacity .28s ease}
+[data-zone="0"] .renders img:first-child,[data-zone="1"] .renders img:nth-child(2),[data-zone="2"] .renders img:nth-child(3),[data-zone="3"] .renders img:nth-child(4){opacity:1}
+.plans .plan img{display:block;width:100%;height:auto;margin:18px auto 4px;max-width:440px;filter:drop-shadow(0 6px 6px #0003)}
+.zone-note{font-size:14px}
+.zone-note:before{content:'';display:inline-block;width:9px;height:9px;margin-right:8px;border-radius:50%;background:#ff3c56}
+#ceny .work-heading{align-items:center}
+#ceny .work-heading .outline-link{color:inherit}
+#ceny .work-heading .outline-link:hover{color:white}
+/* Explicit height and custom chevron for native Safari selects */
+main #media-gallery .filters :is(select,input){
+ -webkit-appearance:none;appearance:none;display:block;height:52px;min-height:52px;
+ border:1px solid #ffffff3d;background-color:#151619;color:white;
+ margin:0;padding:0 16px;box-sizing:border-box;border-radius:13px;
+ font:500 16px/1.25 var(--contact-font);letter-spacing:-.015em;min-width:0
+}
+main #media-gallery .filters select{
+ cursor:pointer;padding-right:44px;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16' fill='none'%3E%3Cpath d='M3 6l5 5 5-5' stroke='%239999a1' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+ background-repeat:no-repeat;background-position:right 15px center
+}
+body.classic #media-gallery .filters :is(select,input){background-color:white;color:#171719;border-color:#cfcfd3}
+main #media-gallery .filters select:disabled{cursor:default}
+main #media-gallery .filters :focus-visible{outline:2px solid #ff3c56;outline-offset:2px}
+@media(max-width:600px){
+ main #media-gallery .filters{grid-template-columns:1fr}
+ main #media-gallery .filters :is(select,input){height:48px;min-height:48px}
+}
+/* Photo captions stay on the image; reading order follows the DOM. */
+main :is(#media-gallery,#raboty) .grid.showcase{
+ display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(10px,1.1vw,18px)
+}
+main :is(#media-gallery,#raboty) .grid.showcase .example.card{
+ display:flex;flex-direction:column;grid-column:span 4;position:relative;min-width:0;
+ background:#0d0e11;color:#fff;isolation:isolate;border-radius:clamp(15px,1.6vw,24px);overflow:hidden;
+ box-shadow:inset 0 0 0 1px #ffffff18
+}
+main :is(#media-gallery,#raboty) .grid.showcase .example[hidden]{display:none}
+main #raboty .grid.showcase:not(:has(.card:nth-child(-n+15)[hidden])) .card:is(:nth-child(5n+1),:nth-child(5n+2)),
+main #media-gallery .grid.showcase:not(:has([hidden])) .card:is(:nth-child(5n+1),:nth-child(5n+2)){grid-column:span 6}
+main :is(#media-gallery,#raboty) .grid.showcase .example.card img{
+ display:block;width:100%;height:auto;aspect-ratio:1.55;object-fit:cover;border-radius:0;
+ mask-image:linear-gradient(black 58%,#000b 75%,transparent 100%);transition:transform .65s ease;
+}
+main :is(#media-gallery,#raboty) .showcase .example.card .work-copy{
+ position:relative;display:flex;flex-direction:column;gap:6px;justify-content:flex-start;
+ margin-top:clamp(-126px,-8.5vw,-60px);padding:0 clamp(16px,1.68vw,27px) clamp(18px,1.6vw,24px);
+ background:linear-gradient(transparent,#0d0e11 68%);text-shadow:0 2px 6px #000b
+}
+main :is(#media-gallery,#raboty) .showcase .example.card .work-copy b{
+ font:650 clamp(20px,1.83vw,30px)/1.07 var(--contact-font);letter-spacing:-.042em;color:white;padding-right:19px
+}
+main :is(#media-gallery,#raboty) .showcase .example.card .work-copy small{color:#d2d3d6!important;font-size:13px;letter-spacing:0}
+.showcase .work-copy .advantage{font:450 clamp(14px,1.05vw,16px)/1.35 var(--contact-font);letter-spacing:-.01em;color:#e3e3e6;max-width:38ch;margin-top:3px}
+main :is(#media-gallery,#raboty) .showcase .example .work-copy .arr{top:3px;right:5.5%;color:white;opacity:1}
+main :is(#media-gallery,#raboty) .showcase .example .work-kind{font-size:13px;letter-spacing:.005em}
+.showcase .card.example.c1{--kind:#ff99a7}
+.showcase .card.example.c0{--kind:#a3d8ff}
+.showcase .card.example.c2{--kind:#d6bdff}
+.showcase .card.example.c4{--kind:#ffe3a3}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ main .grid.showcase .card.example:hover img{transform:scale(1.035)}
+}
+@media(max-width:950px){
+ main :is(#media-gallery,#raboty) .grid.showcase .example.card{grid-column:span 6}
+ main :is(#media-gallery,#raboty) .grid.showcase .card.example:last-child:nth-child(odd){grid-column:1/-1}
+ main :is(#media-gallery,#raboty) .showcase .example.card .work-copy{margin-top:-13%}
+}
+@media(max-width:620px){
+ main :is(#media-gallery,#raboty) .grid.showcase .card.example:nth-child(n){grid-column:1/-1}
+ main :is(#media-gallery,#raboty) .showcase .example.card .work-copy{margin-top:-18%;gap:4px;padding:0 18px 18px}
+ main :is(#media-gallery,#raboty) .showcase .example.card .work-copy b{font-size:22px}
+}
+@media(prefers-reduced-motion:reduce){.renders img{transition:none}}
+@font-face{font-family:Inter;src:url(art/ruble.woff) format('woff');font-weight:100 900;unicode-range:U+20BD;font-display:swap}
+#kits button,.calc .pay,.plans .plan strong{font-family:Inter,Arial,sans-serif}
+main :is(#raboty,#media-gallery) .grid.showcase .example.card:before{
+ content:attr(data-coat);position:absolute;top:clamp(12px,1.3vw,20px);left:clamp(12px,1.3vw,20px);
+ padding:7px 12px;line-height:1.2;font-size:clamp(12px,.95vw,14px);font-weight:550;letter-spacing:-.01em;
+ border-radius:100px;border:1px solid #ffffff30;background:#0b0c10b8;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);color:white;z-index:1
+}
+@media(max-width:620px){
+ main :is(#media-gallery,#raboty) .grid.showcase .card.example:nth-child(n){grid-column:1/-1!important}
+ main :is(#media-gallery,#raboty) .grid.showcase .card.example:nth-child(n) img{aspect-ratio:1.55}
+}

@@ -27,8 +27,8 @@
    selected = kit;
    kits.forEach(button => button.setAttribute('aria-pressed',String(kit===button)));
    const matte = kit.dataset.kit === '3';
-   document.querySelector('.blueprint').dataset.zone = matte ? '2' : kit.dataset.kit;
-   document.querySelector('.legend').textContent = matte ? 'Матовая плёнка · пример покрытия' : 'Прозрачная плёнка';
+   document.querySelector('.blueprint').dataset.zone = kit.dataset.kit;
+   document.querySelector('.legend').textContent = matte ? 'Матовая плёнка · пример полной оклейки' : 'Красным показаны зоны защиты';
    document.querySelector('#coverage').textContent = kit.dataset.info;
    document.querySelector('#instalment').textContent = '4 × ' + (Number(kit.dataset.price)/4).toLocaleString('ru-RU') + ' ₽';
    document.querySelector('#choose').dataset.tell = 'Защитная плёнка Spectroll Premium — ' + selected.querySelector('b').textContent;

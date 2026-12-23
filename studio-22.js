@@ -27,7 +27,7 @@ if(slider){
 all('.switches button').forEach(button=>button.onclick=()=>{
  const group=button.dataset.group;
  all('.switches button').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
- all('#raboty .card').forEach((card,i)=>card.hidden=group==='all'?i>=6:!card.classList.contains('c'+group));
+ all('#raboty .card').forEach((card,i)=>card.hidden=group==='all'?i>=15:!card.classList.contains('c'+group));
 });
 document.querySelectorAll('[data-group]').forEach(button => button.addEventListener('click', () => {
  const grid = document.querySelector('#raboty .grid');
