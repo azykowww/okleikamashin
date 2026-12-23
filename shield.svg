@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 310 292">
+<defs>
+ <linearGradient id="rim" x2=".8" y2="1"><stop stop-color="#fff"/><stop offset=".19" stop-color="#598ee9"/><stop offset=".29" stop-color="#c5eaff"/><stop offset=".44" stop-color="#3166c6"/><stop offset=".61" stop-color="#f8ffff"/><stop offset=".78" stop-color="#3161bd"/><stop offset=".86" stop-color="#c7fcff"/><stop offset="1" stop-color="#618fd9"/></linearGradient>
+ <linearGradient id="ice" x1="0" x2=".84" y2=".64"><stop stop-color="#fff"/><stop offset=".25" stop-color="#cdfaff"/><stop offset=".46" stop-color="#75bcfc"/><stop offset=".49" stop-color="#649fee"/><stop offset=".74" stop-color="#abf2ff"/><stop offset="1" stop-color="#7596f5"/></linearGradient>
+ <linearGradient id="face" x1=".8" x2=".3" y2=".87"><stop stop-color="#537cec"/><stop offset=".33" stop-color="#91beff"/><stop offset=".52" stop-color="#fff" stop-opacity=".85"/><stop offset=".55" stop-color="#f3ffff" stop-opacity=".04"/><stop offset="1" stop-color="#567be2"/></linearGradient>
+ <path id="shield" d="M0 -122 Q52 -93 103 -90 L103 -14 Q103 75 0 131 Q-103 75 -103 -14 L-103 -90 Q-52 -93 0 -122Z"/>
+</defs>
+<g transform="translate(155 140) rotate(13) skewY(-6) scale(.93 1)">
+ <use href="#shield" transform="translate(12 4)" fill="url(#rim)" stroke="#4575c4" stroke-width="3"/>
+ <use href="#shield" fill="url(#ice)" stroke="#f8ffff" stroke-width="3"/>
+ <use href="#shield" transform="scale(.92)" fill="url(#face)" stroke="url(#rim)" stroke-width="7"/>
+ <use href="#shield" transform="scale(.88)" fill="none" stroke="#fff" stroke-width="1.5"/>
+ <path d="M0 -107Q43 -83 90 -79V-12Q90 62 0 116Z" fill="#3267db" opacity=".22"/>
+ <path d="M-44 0 -12 32 47 -30" stroke="#3063bd" stroke-width="23" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+ <path d="M-48 -4 -16 28 43 -34" stroke="white" stroke-width="21" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+</g></svg>
