@@ -1,0 +1,157 @@
+/* IDEAS 142:3082 */
+@font-face{font-family:Wordmark;src:url(art/brand-ru.woff) format("woff");font-style:italic;font-weight:800;font-display:swap}
+@font-face{font-family:Domain;src:url(art/brand-url.woff) format("woff");font-style:italic;font-weight:500;font-display:swap}
+:root{--accent:#f40032;--logo-scale:1}
+a.logo{display:flex;flex:none;width:calc(208px * var(--logo-scale));height:44px;gap:0;align-items:center}
+.logo .lockup{display:flex;align-items:center;gap:4px;flex:none;width:208px;height:41px;transform:scale(var(--logo-scale));transform-origin:left center}
+.logo .symbol{position:relative;width:51px;height:41px;overflow:hidden;flex:none}
+.logo .symbol:before{content:"";position:absolute;left:2.12px;top:2.21px;width:46.182px;height:36.972px;background:url(art/symbol.svg) no-repeat;transform:skewX(-13.16deg) scaleY(.9737)}
+.logo .wordmark{display:flex;flex-direction:column;align-items:start;gap:0;white-space:nowrap;letter-spacing:normal}
+.logo .wordmark b,.logo .wordmark small{display:flex;align-items:center;margin:0;padding:0;color:white}
+.logo .wordmark b{font:italic 800 17px/16px Wordmark,Arial,sans-serif;letter-spacing:-.04em}
+.logo .wordmark small{font:italic 500 10px/16px Domain,monospace;letter-spacing:.07em;gap:1px}
+.logo .wordmark span{color:var(--accent)}
+@media(min-width:1011px) and (max-width:1120px){
+ header .wrap,.home header .wrap{gap:9px}
+ header nav,.home header nav{gap:10px;font-size:13px}
+ header .logo{--logo-scale:.83}
+}
+@media(max-width:760px){
+ header .logo{--logo-scale:.9}
+ header .wrap,.home header .wrap{gap:6px}
+ header .quick{font-size:14px;padding:8px 10px}
+}
+@media(max-width:400px){header .logo{--logo-scale:.8}}
+@media(max-width:355px){
+ header .logo{--logo-scale:.69}
+ header .quick{font-size:13px;padding:7px 8px}
+}
+@media(max-width:310px){header .quick{display:none}header #menu{margin-left:auto}}
+
+/* The bar stays opaque when backdrop filtering is unsupported. */
+@supports (backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px)){
+ header,.home header{background:transparent}
+ header:before{content:"";position:absolute;inset:0;z-index:-1;background:rgb(7 8 10 / .73);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);pointer-events:none}
+ header .tools.contact-strip,.home header .tools.contact-strip,.dock,#studio{
+  background:rgb(30 31 36 / .65);
+  -webkit-backdrop-filter:blur(32px) saturate(155%);
+  backdrop-filter:blur(32px) saturate(155%);
+ }
+ #studio{background:rgb(15 16 19 / .83)}
+ #studio .contact-strip{background:transparent}
+}
+header .tools.contact-strip,.home header .tools.contact-strip{
+ box-shadow:inset 0 0 0 1px #ffffff20,inset 0 1px #ffffff0a,0 6px 22px #0001
+}
+main i.arr,footer i.arr,dialog i.arr,body .card div:after{width:13px;height:13px;vertical-align:-.04em}
+main .btn i.arr,dialog .btn i.arr{width:15px;height:15px}
+main .orb i.arr{width:12px;height:12px}
+a:hover>i.arr,button:hover>i.arr,.card:hover div:after{transform:translate(1px,-1px)}
+main .work-heading,.more-links,.service-end{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+main .work-heading{justify-content:space-between;margin-bottom:20px}
+main .work-heading h2{margin:0}
+main .more-links,.service-end{margin-top:20px}
+.service-end{justify-content:center}
+main a.outline-link{
+ display:inline-flex;align-items:center;justify-content:center;gap:14px;
+ font:600 16px/1.2 var(--contact-font);letter-spacing:-.025em;
+ border:1.5px solid var(--accent);border-radius:13px;
+ padding:11px 18px;min-height:44px;color:inherit;
+ transition:background-color .18s,color .18s
+}
+main .outline-link i.arr{color:var(--accent)}
+main .outline-link:hover,main .outline-link:focus-visible{background:var(--accent);color:white}
+main .outline-link:is(:hover,:focus-visible) i.arr{color:white}
+main .service-end a{min-width:192px}
+main [aria-disabled=true]:is(.card,.piece,.rate){
+ pointer-events:none;filter:grayscale(1);opacity:.62;cursor:default
+}
+main [aria-disabled=true] .scene{filter:brightness(.7)}
+main .piece[aria-disabled=true] .piece-copy b{font-size:clamp(18px,1.9vw,28px)}
+main .rate[aria-disabled=true] .soon{margin:0}
+main .rates{grid-template-columns:repeat(2,minmax(0,1fr))}
+main .rates .rate[aria-disabled=true]{min-height:165px;padding:var(--inset);justify-content:center}
+main .rate[aria-disabled=true] .scene{height:100%;mask-image:linear-gradient(90deg,transparent 0%,#0009 100%)}
+main .rate[aria-disabled=true] p{display:none}
+main .rate[aria-disabled=true] .rate-link{margin-top:0}
+main .rate[aria-disabled=true] h2{font-size:clamp(20px,1.8vw,26px)}
+main .rates .rate:not([aria-disabled]) .scene{object-position:center 55%}
+main .rates .rate:not([aria-disabled]){min-height:clamp(310px,27vw,400px)}
+main .piece.van .scene{object-fit:cover;object-position:center 54%}
+@media(max-width:665px){
+ main .rates{grid-template-columns:minmax(0,1fr)}
+ main .rates .rate[aria-disabled=true]{min-height:112px}
+ main .rate[aria-disabled=true] .scene{height:100%}
+ main .rates .rate:not([aria-disabled]){min-height:280px}
+ main .work-heading{gap:10px;margin-bottom:15px}
+ main a.outline-link{font-size:14px;gap:9px;border-radius:11px;padding:10px 13px}
+ main .more-links{gap:8px}
+ main .more-links a{flex:auto}
+ main .service-end a{width:100%}
+ main .work-heading h2{font-size:clamp(22px,6.6vw,32px)}
+}
+/* Portfolio: service, coating, vehicle. */
+main .example.card{
+ position:relative;display:flex;flex-direction:column;min-width:0;
+ font-family:var(--contact-font);--kind:#ff7f94;
+ transition:box-shadow .2s,transform .2s;
+}
+main .example.c0{--kind:#92cfff}
+main .example.c2{--kind:#c6a9ff}
+main .example.c4{--kind:#ffd690}
+main .example.card .work-copy{
+ display:flex;flex-direction:column;position:relative;flex:1;
+ padding:clamp(14px,1.5vw,22px);gap:7px;
+}
+main .example.card .work-kind{
+ font-size:clamp(13px,1.08vw,16px);color:var(--kind);font-weight:600;
+ letter-spacing:-.018em;line-height:1.24;padding-right:20px;
+}
+main .example.card .work-copy b,#raboty .example.card .work-copy b,#media-gallery .example.card .work-copy b{
+ font-size:clamp(19px,1.7vw,26px);font-weight:700;letter-spacing:-.04em;
+ line-height:1.1;overflow-wrap:anywhere;text-wrap:pretty
+}
+main .example.card .work-copy small,#raboty .example.card .work-copy small,#media-gallery .example.card .work-copy small{
+ font-size:14px;line-height:1.3;margin:0;color:#ffffffb8;font-weight:500;letter-spacing:-.02em
+}
+main .example .work-copy i.arr{
+ position:absolute;right:clamp(14px,1.5vw,22px);top:calc(clamp(14px,1.5vw,22px) + 2px);
+ color:currentColor;opacity:.72
+}
+main .example.card:hover{box-shadow:0 0 0 1px var(--kind);transform:translateY(-2px)}
+main .example.card:hover .arr{opacity:1;transform:translate(1px,-1px)}
+main #media-gallery .filters{display:grid;grid-template-columns:minmax(0,1fr) repeat(2,auto);margin:0;gap:10px}
+main .filters :is(select,input){width:100%;font-size:16px;min-height:48px}
+main .filters select{padding-right:26px}
+main .filters select:disabled{opacity:.7;cursor:default}
+main .results{display:flex;align-items:center;justify-content:space-between;min-height:52px;font:500 14px/1.4 var(--contact-font)}
+.clear-filters{color:inherit;background:none;padding:10px 0;text-decoration:underline;text-underline-offset:4px}
+main #media-gallery .gallery-end{margin-top:16px}
+body.classic .example.c0{--kind:#005398}
+body.classic .example.c1{--kind:#b5002b}
+body.classic .example.c2{--kind:#6538a5}
+body.classic .example.c4{--kind:#915103}
+body.classic main .example.card .work-copy small{color:#56565b!important}
+body:not(.classic) main .filters :is(select,input){background:#151619;color:white;border:1px solid #ffffff40;color-scheme:dark}
+body:not(.classic) main .filters input::placeholder{color:#aaa}
+@media(max-width:860px){
+ main #media-gallery .filters{grid-template-columns:repeat(2,minmax(0,1fr))}
+ main .filters input{grid-column:1/-1}
+ main .filters select{padding:10px 4px;min-width:0}
+}
+@media(max-width:720px){
+ #raboty .example.card .work-copy{padding:12px;gap:5px}
+ #raboty .example.card .work-copy b{font-size:clamp(17px,4.6vw,21px)}
+ #raboty .example.card .work-copy small{font-size:13px}
+ #raboty .example.card .work-kind{font-size:12px;padding:0}
+ #raboty .example .work-copy i.arr{display:none}
+ #raboty .switches{flex-wrap:wrap}
+}
+@media(max-width:480px){
+ main #media-gallery .filters{grid-template-columns:minmax(0,1fr)}
+ main .filters select{padding:10px}
+}
+@media(max-width:359px){
+ #raboty .grid{grid-template-columns:1fr}
+ #raboty .example.card .work-copy b{font-size:20px}
+}

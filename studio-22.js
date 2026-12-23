@@ -16,28 +16,6 @@ all('.quote').forEach(el=>el.onclick=()=>{
  const parent=el.closest('tr,.preview,.box');
  $('textarea').value=(parent?.innerText||parent?.textContent||el.textContent).replace(/Рассчитать ↗|Запросить расчёт ↗/g,'').replace(/\s+/g,' ').trim();
 });
-if($('.filters')){
- const filter=()=>{
- const q=$('.filters input').value.trim().toLowerCase(),i=$('.filters select').selectedIndex-1;
- let count=0;
- all('#media-gallery .card').forEach(card=>{
- card.hidden=!(i<0||card.classList.contains('c'+i))||!card.textContent.toLowerCase().includes(q);
- if(!card.hidden)count++;
- });
- all('section[id$="-prices"]').forEach((section,j)=>{
- let matches=0;
- section.querySelectorAll('tr:not(:first-child)').forEach(row=>{
- row.hidden=!row.textContent.toLowerCase().includes(q);
- if(!row.hidden)matches++;
- });
- section.hidden=!matches||(i>=0&&j%6!==i);
- if(!section.hidden)count++;
- });
- $('#empty').hidden=count>0;
- $('#pr-reference')?.toggleAttribute('hidden',!all('section[id^="reference-"]').some(s=>!s.hidden));
- };
- $('.filters').oninput=filter;
-}
 const slider=$('.preview input');
 if(slider){
  slider.oninput=()=>{

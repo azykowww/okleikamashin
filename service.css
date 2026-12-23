@@ -36,7 +36,7 @@
 .home #home-services{padding:var(--gutter) 0 24px}
 .home #home-services img{aspect-ratio:auto}
 .mosaic,.rates,.plans{display:grid;gap:var(--gutter)}
-.mosaic{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-areas:'color color ppf seal' 'color color ppf tint' 'polish van train train';grid-auto-rows:clamp(175px,17.78vw,256px)}
+.mosaic{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-areas:'color color ppf seal' 'color color ppf van' 'train train tint polish';grid-auto-rows:clamp(175px,17.78vw,256px)}
 .piece,.rate{color:white;display:flex;flex-direction:column;align-items:flex-start;text-align:left;padding:var(--inset);line-height:1.08;letter-spacing:-.025em}
 .piece:hover,.rate:hover{color:white}
 .piece:after,.rate:after{position:absolute;content:'';inset:0;border-radius:inherit;border:1px solid var(--stroke);pointer-events:none;transition:border-color .25s}
@@ -113,7 +113,7 @@ a:hover>.scene{transform:scale(1.05)}
  .home header .wrap{gap:8px}
 }
 @media(max-width:970px){
- .mosaic{grid-template-columns:repeat(6,minmax(0,1fr));grid-template-areas:'color color color color ppf ppf' 'color color color color ppf ppf' 'seal seal tint tint polish polish' 'van van train train train train';grid-auto-rows:clamp(159px,18.5vw,180px)}
+ .mosaic{grid-template-columns:repeat(6,minmax(0,1fr));grid-template-areas:'color color color color ppf ppf' 'color color color color ppf ppf' 'seal seal train train train train' 'van van tint tint polish polish';grid-auto-rows:clamp(159px,18.5vw,180px)}
  .rates{grid-template-columns:1fr 1fr}
  .lead .leadlinks i{display:none}
  .lead .leadlinks a{padding:12px}
@@ -140,7 +140,7 @@ a:hover>.scene{transform:scale(1.05)}
  .lead .leadlinks a{padding:12px 6px;display:flex;flex-direction:column;align-items:start;gap:8px;border-radius:12px}
  .leadlinks b{font-size:clamp(12px,3.2vw,16px);line-height:1.17}
  .lead .leadlinks img{width:21px}
- .mosaic{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:'color color' 'ppf seal' 'ppf tint' 'polish van' 'train train';grid-template-rows:clamp(228px,66vw,410px);grid-auto-rows:clamp(147px,37vw,215px)}
+ .mosaic{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:'color color' 'ppf seal' 'ppf van' 'train train' 'tint polish';grid-template-rows:clamp(228px,66vw,410px);grid-auto-rows:clamp(147px,37vw,215px)}
  .piece.coupe{padding:18px}
  .coupe .piece-copy b{font-size:clamp(32px,8.35vw,46px)}
  .piece-copy b{font-size:clamp(19px,5.1vw,27px)}
