@@ -17,9 +17,11 @@
   }
   function show() {
     if (panel.open) return;
-    toggle(false);
+    if (typeof toggle === 'function') toggle(false);
+    dock.querySelector('.grip').setAttribute('aria-expanded','true');
     refreshHours();
     panel.showModal();
+    panel.querySelector(".entrance-map").loading = "eager";
     panel.scrollTop = 0;
     timer = setInterval(refreshHours, 30000);
     if (!reduced.matches && panel.animate) {
@@ -30,7 +32,27 @@
   const hide = () => panel.close();
   document.querySelectorAll('[data-open]').forEach(button => button.addEventListener('click',show));
   panel.querySelectorAll('[data-dismiss],.btn').forEach(button => button.addEventListener('click',hide));
-  panel.addEventListener('close', () => clearInterval(timer));
+  panel.addEventListener('close', () => {
+    clearInterval(timer);
+    dock.querySelector('.grip').setAttribute('aria-expanded','false');
+  });
+  dock.addEventListener('click', e => {
+    if (!e.target.closest('a,button')) show();
+  });
+  const form = document.querySelector('#request form');
+  if (form) {
+    form.id = 'studio-request';
+    const request = panel.querySelector('.btn');
+    request.href = '#studio-request';
+    request.addEventListener('click', e => {
+      e.preventDefault();
+      requestAnimationFrame(() => {
+        form.scrollIntoView({block:'start',behavior:'instant'});
+        form.tabIndex = -1;
+        form.focus({preventScroll:true});
+      });
+    });
+  }
   panel.addEventListener('click', e => {
     if (e.target !== panel) return;
     const r = panel.getBoundingClientRect();
@@ -52,8 +74,8 @@
         start = null;
         return;
       }
-      if (!moved && Math.abs(distance) < 7) return;
-      if (!moved) handle.setPointerCapture(e.pointerId);
+      if (!moved && distance < 13) return;
+      if (!moved && handle.hasPointerCapture?.(e.pointerId) === false) handle.setPointerCapture(e.pointerId);
       moved = true;
       if (!reduced.matches) {
         const offset = Math.min(Math.max(0,distance),direction < 0 ? 48 : 240);
@@ -65,9 +87,9 @@
       const distance = (e.clientY - start.y) * direction;
       start = null;
       sheet.style.removeProperty('transform');
-      if (moved && e.type === 'pointerup' && distance >= 32) action();
+      if (moved && e.type === 'pointerup' && distance >= 24) action();
     }
-    ['pointerup','pointercancel','lostpointercapture'].forEach(type => handle.addEventListener(type,end));
+    ['pointerup','pointercancel'].forEach(type => handle.addEventListener(type,end));
     handle.addEventListener('click', e => {
       if (!moved || !e.detail) return;
       moved = false;
