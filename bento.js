@@ -6,8 +6,14 @@
    promise.showModal();
  }
  warranty.onclick = showWarranty;
- if (location.hash === '#guarantee') promise.showModal();
- document.querySelector('.badges a[href="#guarantee"]').onclick = showWarranty;
+ function checkAnchor() {
+   if (location.hash === '#guarantee' && !promise.open) promise.showModal();
+ }
+ checkAnchor();
+ window.addEventListener('hashchange', checkAnchor);
+ promise.addEventListener('close', () => {
+   if (location.hash === '#guarantee') history.replaceState(null, '', location.pathname + location.search);
+ });
  promise.querySelector('button').onclick = () => promise.close();
  promise.addEventListener('click', e => {
    if (e.target !== promise) return;
@@ -15,6 +21,7 @@
    if (e.clientX < box.left || e.clientX > box.right || e.clientY < box.top || e.clientY > box.bottom) promise.close();
  });
  const kits = Array.from(document.querySelectorAll('[data-kit]'));
+ if (!kits.length) return;
  let selected = kits[0];
  function render(kit) {
    selected = kit;

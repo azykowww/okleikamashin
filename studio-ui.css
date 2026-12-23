@@ -155,3 +155,28 @@ body:not(.classic) main .filters input::placeholder{color:#aaa}
  #raboty .grid{grid-template-columns:1fr}
  #raboty .example.card .work-copy b{font-size:20px}
 }
+
+/* Desktop masthead. The mobile dock and full dialog keep their labels. */
+@media(min-width:761px){
+ header .tools.contact-strip,.home header .tools.contact-strip{
+  display:flex;gap:clamp(6px,.78vw,12px);width:auto;overflow:visible;
+  background:none;border:0;box-shadow:none;padding:0;
+  -webkit-backdrop-filter:none;backdrop-filter:none
+ }
+ header .contact-strip .channel>span:last-child{display:none}
+ header .contact-strip .channel-icon{clip-path:circle(50%)}
+ header .contact-strip .dial{flex-direction:row-reverse;gap:clamp(12px,1.3vw,20px);margin-right:4px}
+ header .contact-strip .dial .hours{font-size:12px;line-height:1.28;max-width:90px;white-space:normal;text-align:right;font-variant-numeric:tabular-nums}
+ header .contact-strip .dial>span:first-child{
+  width:auto;background:none;border:0;font-weight:650;
+  font-size:clamp(16px,1.38vw,21px);letter-spacing:-.03em;transition:color .18s
+ }
+ header .contact-strip .dial:hover>span:first-child{color:#ff526b}
+ header .wrap,.home header .wrap{height:clamp(72px,5.84vw,84px)}
+}
+@media(min-width:761px) and (max-width:1180px){
+ header .tools.contact-strip,.home header .tools.contact-strip{gap:4px}
+ header .tools.contact-strip .channel-icon{scale:.86}
+ header .contact-strip .dial{gap:9px;margin:0}
+ header .contact-strip .dial .hours{font-size:11px;max-width:77px}
+}
