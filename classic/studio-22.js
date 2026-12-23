@@ -7,7 +7,7 @@ const toggle=state=>{
 $('#menu').onclick=()=>toggle(!$('nav').classList.contains('open'));
 document.addEventListener('keydown',e=>{if(e.key==='Escape')toggle(false)});
 document.addEventListener('click',e=>{if(!e.target.closest('header')||e.target.closest('nav')) toggle(false)});
-$('form').onsubmit=e=>{
+if ($('form')) $('form').onsubmit=e=>{
  e.preventDefault();
  const form=e.target.elements;
  location.href='https://wa.me/79169243470?s=t&text='+encodeURIComponent((e.target.hasAttribute('data-course')?'Здравствуйте! Меня зовут ':'Здравствуйте! Прошу рассчитать стоимость. ')+form.car.value+' — '+form.task.value);

@@ -14,33 +14,18 @@
    const box = promise.getBoundingClientRect();
    if (e.clientX < box.left || e.clientX > box.right || e.clientY < box.top || e.clientY > box.bottom) promise.close();
  });
- const prices = [[32000,75000,270000],[37000,85000,290000],[42000,90000,310000]];
- const zones = [
-   'Передний бампер, фары, зеркала, часть капота и передних крыльев.',
-   'Капот и передние крылья целиком, передний бампер, фары и зеркала.',
-   'Все наружные окрашенные детали, включая крышу, двери и оба бампера, а также фары и зеркала.'
- ];
- const model = document.querySelector('#model');
  const kits = Array.from(document.querySelectorAll('[data-kit]'));
- const rub = amount => amount.toLocaleString('ru-RU') + ' ₽';
- let selected = 0;
- function render() {
-   const row = prices[model.selectedIndex];
-   kits.forEach((kit,i) => {
-     kit.setAttribute('aria-pressed',String(i===selected));
-     kit.querySelector('span').textContent = 'от ' + rub(row[i]);
-   });
-   document.querySelector('.blueprint').dataset.zone = selected;
-   document.querySelector('#coverage').textContent = zones[selected];
-   document.querySelector('#instalment').textContent = '4 × ' + rub(row[selected] / 4);
+ let selected = kits[0];
+ function render(kit) {
+   selected = kit;
+   kits.forEach(button => button.setAttribute('aria-pressed',String(kit===button)));
+   const matte = kit.dataset.kit === '3';
+   document.querySelector('.blueprint').dataset.zone = matte ? '2' : kit.dataset.kit;
+   document.querySelector('.legend').textContent = matte ? 'Матовая плёнка · пример покрытия' : 'Прозрачная плёнка';
+   document.querySelector('#coverage').textContent = kit.dataset.info;
+   document.querySelector('#instalment').textContent = '4 × ' + (Number(kit.dataset.price)/4).toLocaleString('ru-RU') + ' ₽';
+   document.querySelector('#choose').dataset.tell = 'Защитная плёнка Spectroll Premium — ' + selected.querySelector('b').textContent;
  }
- model.onchange = render;
- kits.forEach((kit,i) => kit.onclick = () => {selected=i; render()});
- document.querySelector('#choose').onclick = () => {
-   const area = document.querySelector('#request textarea');
-   const choice = 'Защита кузова, ' + kits[selected].querySelector('b').textContent.toLowerCase() + ' (' + model.selectedOptions[0].textContent + ').';
-   const previous = area.value.replace(/^Защита кузова, .+? \(.+?\)\.\n?/,'');
-   area.value = choice + (previous ? '\n' + previous : '');
- };
- render();
+ kits.forEach(kit => kit.onclick = () => render(kit));
+ render(selected);
 })();
