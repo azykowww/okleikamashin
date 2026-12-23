@@ -1,0 +1,18 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="44.0001" height="44.0001" viewBox="0 0 44.0001 44.0001" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Clip path group">
+<mask id="mask0_0_21" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="0" y="0" width="44" height="44">
+<g id="A">
+<path id="Vector" d="M0 22C0 9.84968 9.84968 3.57628e-06 22 3.57628e-06C34.1504 3.57628e-06 44.0001 9.84968 44.0001 22C44.0001 34.1504 34.1504 44.0001 22 44.0001C9.84968 44.0001 0 34.1504 0 22Z" fill="white"/>
+</g>
+</mask>
+<g mask="url(#mask0_0_21)">
+<path id="Vector_2" d="M0 22C0 9.84968 9.84968 3.57628e-06 22 3.57628e-06C34.1504 3.57628e-06 44.0001 9.84968 44.0001 22C44.0001 34.1504 34.1504 44.0001 22 44.0001C9.84968 44.0001 0 34.1504 0 22Z" fill="url(#paint0_linear_0_21)"/>
+</g>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_21" x1="22" y1="0.000190017" x2="22" y2="44.0003" gradientUnits="userSpaceOnUse">
+<stop stop-color="#1D93D2"/>
+<stop offset="1" stop-color="#38B0E3"/>
+</linearGradient>
+</defs>
+</svg>

@@ -1,23 +1,159 @@
-
-.contact-strip{display:flex;align-items:center;justify-content:center;gap:12px;flex-shrink:0}
-.contact-strip>a{display:flex;justify-content:center;align-items:center;height:36px;border-radius:99px;color:white;transition:background .18s,transform .18s}
-.contact-strip .dial{width:156px;border:1px solid #4c4c4c;font:500 16px/1 Inter,Arial,sans-serif;letter-spacing:0;white-space:nowrap;font-variant-numeric:tabular-nums}
-.contact-strip .dial:hover{background:#393939}
-.contact-strip .channel{width:36px;background-size:contain;background-repeat:no-repeat;position:relative}
-.contact-strip .channel:after{content:'';position:absolute;inset:-4px}
-.contact-strip .channel:hover{transform:translateY(-2px)}
-.contact-strip a:focus-visible{outline:2px solid #fff;outline-offset:3px}
-.channel.telegram{background-image:url('data:image/png;base64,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')}
-.channel.whatsapp{background-image:url('data:image/png;base64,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')}
-.channel.navigator{background-image:url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACQAAAAkCAYAAADhAJiYAAAACXBIWXMAAAPoAAAD6AG1e1JrAAAE9klEQVRYR7VYTU8bRxh+Z9bGfDjBVHxIgGSggFo+hA+9tHAwXDmkFiDkU+DQc/IPkvyDcO0FcjJYQhA1ZyARh15oqYwJAhGWykUNSAklsR3s9Uz1DLuWITbeDeGR8M7sLjuPnvdzhpFDRCKRNinlz5zzASIKEpGPMeYzH58SkS6l1IUQLz0ez9LY2NghOQAjm4hEIlOMsfuMMZBwgk0hxEw4HJ6jr0EoEomAwBzn3I+52+2mlpYWamhooLq6OqqpqVH3gGw2S8lkkk5PT+nk5IQSiYS6ZwKqPSlHrCSh2dlZX1VV1WPG2APMsXB3dze1tbXlCdiBrusUj8cVURNPU6nUk+npaZjXHiH4CWNsmTE2gMX7+/ups7OTboK9vT1FLJPJYKq7XK5gMf9ixcgQ0RpMVFNTQ8PDw1RdXU1fA6lUilZXVy21ipLiV81kkYF/DNslkzsjef6h3FvqW/imz6eCsi2Xyy2baxYnBJ+xlBkcHLRHhohE+jWdb8yTHeCbQ0NDyiellAGv1/uoKCEzrB/AZ2wrY0Kk45TZiNhSqVCpiooKEkI8NCP5M4Ue4wcO7IzMdt5kdlUCsEZvb68ac85nLxGCOpapnEaT+Ph7fgyVnKCrq0uZDv60sLBwv1Chh/jp6+sjJxCmOhagUjb+gpySAhhjU7hyhDnqEuzp96tk/EXqWMjEnBFqb29XviSlDC4uLvo5Y+weHqAc3EQdC0Zig4zEH2QXCKLm5mY1VkVbSjmMSWNjIzmBBKESOF//lZwAdREQQgTgQ8jMVFtbS3YhMgmSmUTJ505VQhIGYDZuVXHT2+0hXVqdL1HJWht9FRRSqdt2Bc+dXfhPGThRyVpbSqkI3TiySiEb+42cAoRUX1LQSN1YHQuZ+Atb5cRsSWCyU0TZf5gUNFDO1cmmiXmKi22nnKAtAdCLg9AaJmg7HasjDMqdvKbswStyD3xD7o47nxGzU3QL1taRGP/E6Pj4uGyLUYjc+0My9l+SeP93/h6r95DrOx/x+sr8PTtFF/03oGnaGhR6jsnR0dG1fiTScXWVqXdk7L8icbJDUhrqHvM0Ea+8SKxQyNXhVYpZxMqphM0AUFVVtewKh8N6NBpdy2QywYODA9XIX4WAqT69JePfGDyQ2J0u0rzfEr/bT9zbQayy6eK9T29JfnxD4ixG4sM+8ep9EnffkfFPUqlU+dMvRTcBphCbo6Ojhy6McrncM855cHd3tyghSieI3D9QxfeTikApcBCrbCKt/sf8PfFxn0TyDYnETtH/icVi6qpp2tNLTf78/LzOGPMHAoHipG4BEGBzcxNDfXJysh2DfEhIKVU/sr29nQ/D2wTSzNbWlhprmqa61UuEwuHwGmNsBklqZWXlVkklk0m1hmEYEGJmfHz8mfXsUtJwu91gugky6+vrt0IKZPDtdDqNqe7xePLqlNwoMsaglh+N+MjIiKOm344yFhmv1xtEZNndSitSaC97enpu7OhwYPgMzEREf3m93ntXyVx72LC0tOQzDOMR9k2YQyVsAnDYYBfIL8gzOzs7lirKZ2CmUChk/7ChENFodEoIgVMQ1ci5XC5qbW1VLS+2xKWOY1CKkIFNRQCdcz49MTGhamcplCVEJkBMSomjmUC5dwsB03PO5woj6TrYJmQB/qVpGnYqQSkl7Ie/wiO9U5BAtLrd7uehUEgv88lL+B9tYHXEm8N/aAAAAA50RVh0U29mdHdhcmUARmlnbWGesZZjAAAAAElFTkSuQmCC')}
-header .tools{background:#242424;padding:8px 18px;border-radius:99px}
-.dock{background:#242424}
-.dock>.contact-strip{justify-content:center;gap:12px;padding:4px 0}
-#studio .contact-strip{margin:18px auto}
-#studio .mail{display:block;color:white;text-align:center;margin:15px 0 23px;text-decoration:underline;text-underline-offset:4px}
-#studio .way{margin-bottom:15px}
+/* IDEAS · Авто / Контакты. Local Inter for both layouts. */
+@font-face{font-family:StudioInter;src:url(art/latin.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:StudioInter;src:url(art/cyrillic.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0400-052F,U+2116}
+:root{
+ --contact-surface:#1b1b1f;
+ --contact-night:var(--studio-bg,#07080a);
+ --contact-outline:var(--stroke,#ffffff24);
+ --contact-muted:var(--caption,#ffffffc2);
+ --contact-gap:12px;
+ --contact-inset:16px;
+ --contact-step:4px;
+ --contact-radius:22px;
+ --contact-button:44px;
+ --contact-font:StudioInter,Inter,Arial,sans-serif;
+ --contact-bottom:env(safe-area-inset-bottom,0px);
+}
+.contact-strip,.dock>.contact-strip{
+ display:grid;
+ grid-template-columns:minmax(0,1fr) repeat(3,var(--contact-button));
+ align-items:center;
+ gap:var(--contact-gap);
+ width:370px;
+ max-width:100%;
+ padding:8px var(--contact-inset);
+ color:#fff;
+ font:500 10px/12px var(--contact-font);
+ letter-spacing:0;
+ isolation:isolate;
+}
+header .tools.contact-strip,.home header .tools.contact-strip{
+ margin:0 0 0 auto;padding:8px var(--contact-inset);
+ flex:none;
+ background:var(--contact-surface);
+ border-radius:var(--contact-radius);
+ box-shadow:inset 0 0 0 1px var(--contact-outline);
+ overflow:clip;
+}
+.contact-strip>a{
+ display:flex;
+ flex-direction:column;
+ gap:var(--contact-step);
+ align-items:center;
+ min-width:0;
+ white-space:nowrap;
+ color:inherit;
+ text-decoration:none;
+ border-radius:12px;
+ touch-action:manipulation;
+ -webkit-tap-highlight-color:transparent;
+}
+.contact-strip .dial>span:first-child{
+ display:grid;place-items:center;
+ border:1px solid var(--contact-outline);
+ background:var(--contact-night);
+ border-radius:999px;
+ height:var(--contact-button);
+ width:100%;
+ font:500 18px/22px var(--contact-font);
+ transition:border-color .16s,background-color .16s;
+}
+.dial .hours{color:var(--contact-muted)}
+.channel-icon{position:relative;display:block;width:44px;height:44px;transition:transform .18s ease;pointer-events:none}
+.channel-icon:before{content:"";position:absolute;background-repeat:no-repeat;z-index:-1}
+.telegram .channel-icon{border-radius:50%;overflow:hidden;box-shadow:0 8px 20px #289ed826}
+.telegram .channel-icon:before{inset:0;background-image:url(art/contact/telegram-base.svg);transform:scaleY(-1)}
+.telegram .channel-icon i{
+ position:absolute;display:block;transform:scaleY(-1);
+ background-repeat:no-repeat;
+ -webkit-mask-image:url(art/contact/telegram-mask.svg);
+ mask-image:url(art/contact/telegram-mask.svg);
+ mask-repeat:no-repeat;
+ mask-position:var(--offset);
+}
+.telegram i:first-child{top:33.95%;left:33.85%;width:14.613px;height:16.57px;--offset:-17.857px -17.903px;background-image:url(art/contact/telegram-fold.svg)}
+.telegram i:nth-child(2){top:57.87%;left:40.55%;width:4.624px;height:6.051px;--offset:-20.808px -28.425px;background-image:url(art/contact/telegram-tip.svg)}
+.telegram i:last-child{top:28.26%;left:20.67%;width:23.774px;height:19.612px;--offset:-12.06px -15.399px;background-image:url(art/contact/telegram-plane.svg)}
+.whatsapp .channel-icon:before{inset:-12px -20px -28px;background-image:url(art/contact/whatsapp.svg)}
+.navigator .channel-icon:before{inset:-16px -20px -24px;background-image:url(art/contact/navigator.svg)}
+.contact-strip .channel>span:last-child{position:relative}
+@media(hover:hover){
+ .contact-strip .dial:hover>span:first-child{border-color:#ffffff85;background-color:#27282c}
+ .contact-strip .channel:hover .channel-icon{transform:translateY(-2px)}
+ .contact-strip .channel:hover>span:last-child{text-decoration:underline;text-underline-offset:2px}
+ .copy-place:hover,#studio .close:hover{background:#ffffff24}
+}
+.contact-strip>a:active .channel-icon{transform:scale(.94)}
+.contact-strip>a:active>span:first-child{border-color:#fff}
+.contact-strip>a:focus-visible,#studio :focus-visible,.dock .grip:focus-visible{outline:2px solid white;outline-offset:3px}
 .mail{overflow-wrap:anywhere}
-@media(min-width:1011px) and (max-width:1230px){header .wrap{width:96%;font-size:14px;gap:12px}header nav{gap:12px;margin-left:0}header .tools{padding:8px 10px}}
-@media(max-width:760px){.dock{padding-inline:6px;padding-bottom:calc(10px + env(safe-area-inset-bottom))}#studio{padding-inline:12px}body{padding-bottom:calc(80px + env(safe-area-inset-bottom))}}
-@media(max-width:345px){.dock>.contact-strip,#studio .contact-strip{gap:9px}.contact-strip .dial{width:146px;font-size:15px}}
-@media(max-width:760px){header .tools.contact-strip{display:none}}
+@media(min-width:761px){
+ html{scroll-padding-top:94px}
+ header .wrap,.home header .wrap{height:92px;justify-content:space-between}
+ header nav,.home header nav{margin-left:auto}
+}
+@media(min-width:1011px) and (max-width:1230px){
+ header .wrap,.home header .wrap{width:96%;font-size:14px;gap:12px}
+ header nav{gap:12px}
+}
+@media(min-width:761px) and (max-width:1010px){
+ header .wrap,.home header .wrap{gap:20px}
+}
+#studio{
+ font-family:var(--contact-font);background:#121316;
+ border:1px solid var(--contact-outline);
+ box-shadow:0 -16px 70px #0005;
+ overscroll-behavior:contain;
+}
+#studio::backdrop{background:#050609a8;backdrop-filter:blur(7px)}
+#studio h2{margin:4px 44px 4px 0;font-weight:700;letter-spacing:-.045em}
+#studio .close{height:44px;width:44px;border-radius:50%;color:white;background:#ffffff0f;display:grid;place-items:center;line-height:1;right:14px}
+#studio .studio-status{display:flex;align-items:center;gap:7px;line-height:20px;font-size:14px;color:var(--contact-muted)}
+.studio-status[data-open-now]:before{content:'';background:#bbb;width:7px;height:7px;border-radius:50%}
+.studio-status[data-open-now=true]:before{background:#68d698;box-shadow:0 0 0 4px #68d69814}
+.studio-place{background:var(--contact-surface);border:1px solid var(--contact-outline);border-radius:18px;margin:18px auto 10px}
+#studio .way{margin:0;gap:10px;padding:16px;border:0;border-radius:17px}
+#studio .way b{font-size:clamp(16px,4.6vw,20px);line-height:1.35;font-weight:600;letter-spacing:-.025em}
+#studio .way span{font-weight:600}
+#studio .way:hover span{text-decoration:underline;text-underline-offset:4px}
+.copy-place{width:100%;padding:11px 8px;min-height:44px;background:transparent;color:inherit;border-radius:0 0 17px 17px;font-size:14px;font-weight:500}
+.copy-place:disabled{color:#a7e6be}
+#studio .contact-strip{margin:0 auto;width:338px;padding:8px 0}
+#studio .mail{display:block;color:white;text-align:center;padding:11px 0;margin:0 0 12px;font-size:16px;text-decoration:underline;text-underline-offset:4px}
+#studio .btn{width:100%;justify-content:center}
+#studio .grip,.dock .grip{touch-action:pan-x pinch-zoom}
+@media(max-width:760px){
+ :root{--dock-size:calc(98px + var(--contact-bottom))}
+ header .tools.contact-strip,.home header .tools.contact-strip{display:none}
+ html{scroll-padding-bottom:calc(var(--dock-size) + 10px)}
+ body{padding-bottom:var(--dock-size)}
+ .dock{
+  background:#1b1b1ff5;
+  -webkit-backdrop-filter:blur(28px);backdrop-filter:blur(28px);
+  border-radius:var(--contact-radius) var(--contact-radius) 0 0;
+  padding:0 env(safe-area-inset-right) var(--contact-bottom) env(safe-area-inset-left);
+  border:0;box-shadow:inset 0 1px var(--contact-outline),0 -10px 32px #0003;
+  touch-action:pan-x pinch-zoom;
+ }
+ .dock>.grip{height:26px}
+ .dock .grip:before,#studio .grip:before{width:42px;height:4px;background:#ffffff68}
+ .dock>.contact-strip{margin:auto;padding-top:0;padding-bottom:12px}
+ .dock .contact-strip>a{touch-action:pan-x pinch-zoom}
+ #studio{padding:0 max(16px,calc((100vw - 380px)/2)) calc(16px + var(--contact-bottom));border-radius:24px 24px 0 0;max-height:92dvh}
+ #studio .close{top:23px;right:max(12px,calc((100vw - 388px)/2))}
+ #studio .grip{height:28px}
+ body:has(input:focus,textarea:focus,select:focus) .dock{visibility:hidden}
+ #menu{min-width:40px;min-height:44px}
+}
+@media(max-width:369px){
+ :root{--contact-inset:8px;--contact-gap:10px}
+ .contact-strip .dial>span:first-child{font-size:clamp(15px,4.65vw,17px)}
+ #studio{padding-inline:8px}
+ #studio h2,#studio .studio-status{padding-left:6px}
+}
+@media(max-width:319px){
+ :root{--contact-inset:4px;--contact-gap:7px}
+ .contact-strip .dial>span:first-child{font-size:clamp(11px,4.2vw,14px)}
+ .contact-strip{font-size:9px}
+}
+@media(prefers-reduced-motion:reduce){.contact-strip .channel:hover .channel-icon,.contact-strip .channel:active .channel-icon{transform:none}}

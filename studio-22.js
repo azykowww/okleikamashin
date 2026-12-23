@@ -51,44 +51,6 @@ all('.switches button').forEach(button=>button.onclick=()=>{
  all('.switches button').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
  all('#raboty .card').forEach((card,i)=>card.hidden=group==='all'?i>=6:!card.classList.contains('c'+group));
 });
-const modal=$('dialog#studio'),dock=$('.dock'),motion=!matchMedia('(prefers-reduced-motion: reduce)').matches;
-function openContacts(){
- if(modal.open)return;
- toggle(false);
- modal.showModal();
- if(motion && modal.animate)modal.animate([{transform:'translateY(60px)',opacity:.25},{transform:'none',opacity:1}],{duration:225,easing:'ease-out'});
-}
-all('[data-open]').forEach(b=>b.onclick=openContacts);
-all('[data-dismiss],#studio .btn').forEach(b=>b.onclick=()=>modal.close());
-modal.addEventListener('click',e=>{
- const rect=modal.getBoundingClientRect();
- if(e.target===modal&&(e.clientX<rect.left||e.clientX>rect.right||e.clientY<rect.top||e.clientY>rect.bottom))modal.close();
-});
-function drag(handle,panel,sign,action){
- let start,id,delta=0,block=false;
- handle.addEventListener('pointerdown',e=>{
-  if(!e.isPrimary||e.button!==0)return;
-  start=e.clientY;id=e.pointerId;delta=0;block=false;
- });
- handle.addEventListener('pointermove',e=>{
-  if(id!==e.pointerId)return;
-  delta=Math.max(0,(e.clientY-start)*sign);
-  if(delta>6&&!block){handle.setPointerCapture(id);block=true}
-  if(block)panel.style.transform='translateY('+sign*Math.min(delta,sign<0?62:300)+'px)';
- });
- const end=e=>{
-  if(e.pointerId!==id)return;
-  id=null;panel.style.transform='';
-  if(e.type==='pointerup'&&delta>32)action();
- };
- handle.addEventListener('pointerup',end);
- handle.addEventListener('pointercancel',end);
- handle.addEventListener('click',e=>{if(block&&e.detail){e.preventDefault();e.stopImmediatePropagation();block=false}},true);
-}
-drag(dock,dock,-1,openContacts);
-drag($('#studio .grip'),modal,1,()=>modal.close());
-
-
 document.querySelectorAll('[data-group]').forEach(button => button.addEventListener('click', () => {
  const grid = document.querySelector('#raboty .grid');
  grid.classList.toggle('subset', button.dataset.group !== 'all');
