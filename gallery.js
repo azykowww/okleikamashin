@@ -19,7 +19,7 @@
         || words.some(word => !text.includes(word));
       if (!card.hidden) count++;
     }
-    section.querySelector('#work-count').textContent = count + ' из ' + cards.length;
+    section.querySelector('#work-count').textContent = 'Найдено работ: ' + count;
     section.querySelector('#empty').hidden = count > 0;
     clear.hidden = !(query.value || service.value || coating.value);
   }

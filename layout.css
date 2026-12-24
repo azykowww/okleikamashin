@@ -54,8 +54,8 @@ main :is(#raboty,#media-gallery){overflow:visible}
 .work-toolbar{position:sticky;top:var(--top,80px);z-index:3;padding:14px 0 16px;background:#121314}
 .home .work-toolbar{background:var(--studio-bg)}
 main .work-toolbar .work-heading{margin-bottom:14px}
-main .work-toolbar :is(.switches,.filters,.results){margin:0}
-main .work-toolbar .results{margin-top:8px}
+main .work-toolbar :is(.switches,.filters){margin:0}
+
 #raboty .gallery-end{display:grid;justify-items:center;justify-content:center;gap:12px;margin:22px 0}
 #raboty .more-examples{border:1.5px solid var(--accent);border-radius:13px;font:600 16px/1.2 var(--contact-font);padding:14px 30px;color:white}
 #raboty .more-examples[hidden]{display:none}
@@ -98,10 +98,17 @@ main :is(#zones,#ceny) h2,main .work-toolbar h2{font-weight:700;-webkit-text-str
 #kit-name{width:100%;min-width:184px;height:44px;background:#ffffff0b;border:1px solid #ffffff40;color:white;color-scheme:dark;font:500 16px/1.25 var(--contact-font);border-radius:11px;padding:0 12px;cursor:pointer}
 #kit-name option{background:#202125}
 #instalment{margin-top:8px;letter-spacing:-.03em}
-body:not(.classic) #media-gallery .work-toolbar{background:inherit}
+#media-gallery .work-toolbar{
+ background:rgba(33,35,37,.78);
+ -webkit-backdrop-filter:blur(22px) saturate(135%);
+ backdrop-filter:blur(22px) saturate(135%)
+}
+.classic #media-gallery .work-toolbar{background:rgba(247,246,242,.8)}
+#media-gallery .clear-filters:not([hidden]){display:block;margin:6px 0 0 auto;padding-bottom:0}
+#work-count{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @media(max-width:600px){
  main #media-gallery .filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
  main #media-gallery .filters input{grid-column:1/-1}
  main #media-gallery .filters select{padding-inline:10px 24px;font-size:14px;background-position:right 8px center}
- main #media-gallery .results{min-height:24px;margin-top:6px}
+
 }
