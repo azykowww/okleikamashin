@@ -98,12 +98,13 @@ main :is(#zones,#ceny) h2,main .work-toolbar h2{font-weight:700;-webkit-text-str
 #kit-name{width:100%;min-width:184px;height:44px;background:#ffffff0b;border:1px solid #ffffff40;color:white;color-scheme:dark;font:500 16px/1.25 var(--contact-font);border-radius:11px;padding:0 12px;cursor:pointer}
 #kit-name option{background:#202125}
 #instalment{margin-top:8px;letter-spacing:-.03em}
-#media-gallery .work-toolbar{
+:is(#raboty,#media-gallery) .work-toolbar{
  background:rgba(33,35,37,.78);
  -webkit-backdrop-filter:blur(22px) saturate(135%);
  backdrop-filter:blur(22px) saturate(135%)
 }
-.classic #media-gallery .work-toolbar{background:rgba(247,246,242,.8)}
+.home #raboty .work-toolbar{background:rgba(7,8,10,.78)}
+.classic :is(#raboty,#media-gallery) .work-toolbar{background:rgba(247,246,242,.8)}
 #media-gallery .clear-filters:not([hidden]){display:block;margin:6px 0 0 auto;padding-bottom:0}
 #work-count{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @media(max-width:600px){
