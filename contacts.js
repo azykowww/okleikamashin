@@ -21,6 +21,7 @@
     dock.querySelector('.grip').setAttribute('aria-expanded','true');
     refreshHours();
     panel.showModal();
+    panel.querySelector("#name").focus({preventScroll:true});
     panel.querySelector(".entrance-map").loading = "eager";
     panel.scrollTop = 0;
     timer = setInterval(refreshHours, 30000);
@@ -85,9 +86,13 @@
     function end(e) {
       if (e.pointerId !== start?.id) return;
       const distance = (e.clientY - start.y) * direction;
+      const vertical = distance > Math.abs(e.clientX - start.x);
       start = null;
       sheet.style.removeProperty('transform');
-      if (moved && e.type === 'pointerup' && distance >= 24) action();
+      if (vertical && e.type === 'pointerup' && distance >= 24) {
+        moved = true;
+        action();
+      }
     }
     ['pointerup','pointercancel'].forEach(type => handle.addEventListener(type,end));
     handle.addEventListener('click', e => {
