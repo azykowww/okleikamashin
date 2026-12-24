@@ -113,3 +113,18 @@ main :is(#zones,#ceny) h2,main .work-toolbar h2{font-weight:700;-webkit-text-str
  main #media-gallery .filters select{padding-inline:10px 24px;font-size:14px;background-position:right 8px center}
 
 }
+
+footer .author-credit{display:flex;justify-content:center;margin-top:30px}
+footer .author-credit a{
+ display:inline-flex;align-items:center;gap:4px;min-height:44px;
+ font:450 14px/1.35 Inter,Arial,sans-serif;letter-spacing:-.015em;
+ color:#b2b3b9;text-decoration:none;border:0;border-radius:8px
+}
+footer .author-credit a:before{
+ content:"";width:30px;height:30px;margin-right:5px;border-radius:50%;
+ background:url(art/azykowww.png) center/contain no-repeat
+}
+footer .author-credit strong{color:#fafafa;font-weight:600}
+footer .author-credit span{margin-left:3px;font-size:13px}
+footer .author-credit a:is(:hover,:focus-visible) strong{text-decoration:underline;text-underline-offset:3px}
+footer .author-credit a:focus-visible{outline:2px solid white;outline-offset:3px}
